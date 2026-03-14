@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String       @id @default(uuid())
+  email               String       @unique
+  passwordHash        String       @map("password_hash")
+  name                String?
+  resetToken          String?      @unique @map("reset_token")
+  resetTokenExpiresAt DateTime?    @map("reset_token_expires_at")
+  createdAt           DateTime     @default(now()) @map("created_at")
+  updatedAt           DateTime     @updatedAt @map("updated_at")
+
+  snippets Snippet[]
+  folders  Folder[]
+
+  @@map("users")
+}
+
+model Snippet {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  title       String
+  language    String
+  content     String
+  description String?
+  isPrivate   Boolean  @default(true) @map("is_private")
+  tags        String[]
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shareTokens ShareToken[]
+  folders     SnippetFolder[]
+
+  @@index([userId])
+  @@index([language])
+  @@index([userId, isPrivate])
+  @@map("snippets")
+}
+
+model Folder {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  name           String
+  parentFolderId String?  @map("parent_folder_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentFolder Folder?         @relation("FolderHierarchy", fields: [parentFolderId], references: [id])
+  childFolders Folder[]        @relation("FolderHierarchy")
+  snippets     SnippetFolder[]
+
+  @@index([userId])
+  @@index([userId, parentFolderId])
+  @@map("folders")
+}
+
+model SnippetFolder {
+  snippetId String @map("snippet_id")
+  folderId  String @map("folder_id")
+
+  snippet Snippet @relation(fields: [snippetId], references: [id], onDelete: Cascade)
+  folder  Folder  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+
+  @@id([snippetId, folderId])
+  @@map("snippet_folders")
+}
+
+model ShareToken {
+  id        String    @id @default(uuid())
+  snippetId String    @map("snippet_id")
+  token     String    @unique
+  expiresAt DateTime? @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  snippet Snippet @relation(fields: [snippetId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@map("share_tokens")
+}

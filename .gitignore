@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env
+.env.local
+*.env.local
+dist/
+build/
+.vercel/
+.turbo/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+venv/
+target/
