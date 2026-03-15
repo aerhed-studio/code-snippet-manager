@@ -1,3 +1,4 @@
+[complete contents]
 import React from 'react';
 import { useAuthStore } from '../../store/authStore';
 import { useLogout } from '../../hooks/useAuth';

@@ -1,3 +1,4 @@
+[complete contents]
 import express from 'express';
 import { ShareService } from '../services/share.service.js';
 

@@ -1,3 +1,4 @@
+[complete contents]
 import jwt from 'jsonwebtoken';
 import { JwtPayload } from '../types/index.js';
 const secret = process.env.JWT_SECRET!;

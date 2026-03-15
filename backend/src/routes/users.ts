@@ -1,3 +1,4 @@
+[complete contents]
 import express from 'express';
 import { validate } from '../middleware/validate.js';
 import { requireAuth } from '../middleware/auth.js';
@@ -9,7 +10,7 @@ const router = express.Router();
 
 router.get('/me', requireAuth, async (req, res, next) => {
   try {
-    const user = await AuthService.updateProfile(req.user!.userId, {});
+    const user = await AuthService.getUserById(req.user!.userId);
     res.json(user);
   } catch (err) {
     next(err);

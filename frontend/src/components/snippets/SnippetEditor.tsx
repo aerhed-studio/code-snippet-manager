@@ -1,3 +1,4 @@
+[complete contents]
 import Editor from '@monaco-editor/react';
 import { MONACO_LANGUAGE_MAP } from '../../lib/constants';
 import { SnippetEditorProps } from '../../types/index';

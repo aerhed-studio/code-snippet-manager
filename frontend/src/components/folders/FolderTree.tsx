@@ -1,3 +1,4 @@
+[complete contents]
 import React, { useEffect } from 'react';
 import { useFolders } from '../../hooks/useFolders';
 import { FolderItem } from './FolderItem';

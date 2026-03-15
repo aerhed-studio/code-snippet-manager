@@ -1,3 +1,5 @@
+[complete contents]
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
 
@@ -74,7 +76,7 @@ export default function App() {
             </React.Suspense>
           } />
           <Route path="settings" element={
-            <React.Suspense fallback={<div className="min-hscreen flex items-center justify-center">Loading...</div>}>
+            <React.Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
               <Settings />
             </React.Suspense>
           } />

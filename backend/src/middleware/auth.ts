@@ -1,3 +1,4 @@
+[complete contents]
 import { Request, Response, NextFunction } from 'express';
 import { verifyToken } from '../lib/jwt.js';
 import { ERROR } from '../lib/constants.js';
