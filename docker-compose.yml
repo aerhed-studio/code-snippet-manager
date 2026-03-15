@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15
+    container_name: snipvault-db
+    environment:
+      POSTGRES_DB: snipvault
+      POSTGRES_USER: snipvault
+      POSTGRES_PASSWORD: snipvault
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - snipvault-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: snipvault-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - snipvault-network
+
+  # Backend API Server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: snipvault-backend
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://snipvault:snipvault@db:5432/snipvault
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=supersecretjwtkeyforproductionuseonly
+      - FRONTEND_URL=http://localhost:5173
+      - PORT=3000
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "3000:3000"
+    networks:
+      - snipvault-network
+
+  # Frontend Web Server
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: snipvault-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    networks:
+      - snipvault-network
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: snipvault-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/certs:/etc/nginx/certs
+      - ./nginx/ssl.conf:/etc/nginx/conf.d/ssl.conf
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - snipvault-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  snipvault-network:
+    driver: bridge
