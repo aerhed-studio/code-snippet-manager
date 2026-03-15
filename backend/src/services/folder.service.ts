@@ -1,4 +1,3 @@
-[complete contents]
 import { prisma } from '../lib/prisma.js';
 import { Folder } from '../types/index.js';
 

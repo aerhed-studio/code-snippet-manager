@@ -1,4 +1,3 @@
-[complete contents]
 import { prisma } from '../lib/prisma.js';
 import { hashPassword, comparePassword } from '../lib/bcrypt.js';
 import { signToken } from '../lib/jwt.js';
@@ -125,17 +124,17 @@ export class AuthService {
 
     return updatedUser;
   }
-  
+
   static async getUserById(userId: string) {
     const user = await prisma.user.findUnique({
       where: { id: userId },
       select: { id: true, email: true, name: true, createdAt: true, updatedAt: true },
     });
-    
+
     if (!user) {
       throw new Error(ERROR.NOT_FOUND('User'));
     }
-    
+
     return user;
   }
 }

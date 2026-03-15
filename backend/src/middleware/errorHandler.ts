@@ -1,4 +1,3 @@
-[complete contents]
 import { Request, Response, NextFunction } from 'express';
 
 export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction) {
